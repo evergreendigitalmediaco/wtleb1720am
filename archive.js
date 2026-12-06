@@ -228,8 +228,9 @@
     relays.appendChild(element("span", "archive-relay-caption", "AVAILABLE SOURCES:"));
     if (youtubeUrl) relays.appendChild(sourceLink(youtubeUrl, "YOUTUBE", "youtube"));
     if (podcastUrl) relays.appendChild(sourceLink(podcastUrl, "SPOTIFY", "spotify"));
+    relays.appendChild(sourceLink("https://rumble.com/c/thelastemergencybroadcast", "RUMBLE", "rumble"));
     if (!youtubeUrl && !podcastUrl) {
-      relays.appendChild(element("span", "archive-no-source", "SOURCE LINK UNAVAILABLE"));
+      relays.appendChild(element("span", "archive-no-source", "DIRECT STORY LINK UNAVAILABLE"));
     }
     entry.appendChild(relays);
     list.appendChild(entry);
