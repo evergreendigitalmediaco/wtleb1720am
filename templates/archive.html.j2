@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WTLEB 1720 AM - Archived Transmissions{% if page > 1 %} - Page {{ page }}{% endif %}</title>
   <link rel="canonical" href="{{ canonical }}">
-  <link rel="stylesheet" href="/css/archive-static.css">
+  <link rel="stylesheet" href="/css/archive-static.css?v=2">
   <meta name="description" content="Access recovered WTLEB 1720 AM transmission records, including YouTube, Rumble and podcast relays." />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
@@ -64,13 +64,16 @@
         {{ pagination() }}
         <div id="archive-list" class="archive-container" aria-label="Recovered transmission records">
         {% for record in records %}
-          <article class="archive-entry">
+          <article class="archive-entry archive-entry-with-art">
+            <div class="archive-artwork"><img src="{{ record.image_url or '/images/wtleb-broadcast-signal.svg' }}" alt="{% if record.image_url %}Artwork for {{ record.title }}{% endif %}" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+            <div class="archive-entry-content">
             <div class="archive-record-header"><span class="archive-record-id">TRANSMISSION ID: {{ record.reference }}</span><span class="archive-record-status">STATUS: {{ record.status }}</span></div>
             <h2 class="archive-transmission-heading">{% if record.primary %}<a class="archive-transmission-link" href="{{ record.primary }}" target="_blank" rel="noopener noreferrer">{{ record.title }}</a>{% else %}<span class="archive-transmission-title">{{ record.title }}</span>{% endif %}</h2>
             {% if record.teaser %}<p class="archive-story-description">{{ record.teaser }}</p>{% endif %}
             <div class="archive-record-meta"><span>LOGGED: {{ record.date | replace('-', '.') }}</span>{% if record.duration %}<span>DURATION: {{ record.duration }}</span>{% endif %}</div>
             <div class="archive-source-links"><span class="archive-relay-caption">AVAILABLE SOURCES:</span>
               {% for link in record.links %}<a class="archive-source-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><img class="archive-source-icon" src="/images/platforms/{{ link.icon }}.svg" alt="" width="16" height="16"><span>{{ link.label }}</span></a>{% endfor %}
+            </div>
             </div>
           </article>
         {% endfor %}
@@ -91,7 +94,7 @@
 
   <script src="/js/header.js"></script>
   <script src="/js/navigation.js"></script>
-  <script src="/js/archive-static.js"></script>
+  <script src="/js/archive-static.js?v=2"></script>
   <script src="/js/footer.js"></script>
 </body>
 </html>
