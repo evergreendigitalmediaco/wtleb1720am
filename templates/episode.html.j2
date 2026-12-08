@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GECBCD38LX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GECBCD38LX');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ record.title }} | The Last Emergency Broadcast | WTLEB 1720 AM</title>
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="description" content="{{ record.meta_description }}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The Last Emergency Broadcast">
+  <meta property="og:title" content="{{ record.title }}">
+  <meta property="og:description" content="{{ record.meta_description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  {% if record.image_url %}<meta property="og:image" content="{{ record.image_url }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ record.title }}">
+  <meta name="twitter:description" content="{{ record.meta_description }}">
+  {% if record.image_url %}<meta name="twitter:image" content="{{ record.image_url }}">{% endif %}
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/images/favicon/site.webmanifest">
+  <link rel="stylesheet" href="/css/style.css?v=archive-platforms-2">
+
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="stylesheet" href="/css/episode.css?v=1">
+  <script type="application/ld+json">{{ structured | tojson }}</script>
+</head>
+
+<body>
+  <div class="container archive-container-shell">
+    <header id="station-header" class="station-header"></header>
+    <div class="layout archive-layout">
+      <main class="main archive-main episode-main" id="main-content">
+        <a class="episode-back" href="/archive.html">← RETURN TO ARCHIVED TRANSMISSIONS</a>
+        <article class="episode-record">
+          <div class="archive-record-header">
+            <span class="archive-record-id">TRANSMISSION ID: {{ record.reference }}</span>
+            <span class="archive-record-status">STATUS: {{ record.status }}</span>
+          </div>
+          <h1 class="episode-title">{{ record.title }}</h1>
+          <div class="archive-record-meta">
+            <span>LOGGED: <time datetime="{{ record.date }}">{{ record.date | replace('-', '.') }}</time></span>
+            {% if record.duration %}<span>DURATION: {{ record.duration }}</span>{% endif %}
+          </div>
+          <div class="episode-artwork">
+            <img src="{{ record.image_url or '/images/wtleb-broadcast-signal.svg' }}" alt="{% if record.image_url %}Artwork for {{ record.title }}{% endif %}" width="1280" height="720" decoding="async" referrerpolicy="no-referrer">
+          </div>
+          <section class="episode-summary" aria-labelledby="episode-summary-title">
+            <h2 id="episode-summary-title">TRANSMISSION SUMMARY</h2>
+            {% if record.description %}
+            <div class="episode-description">{{ record.description }}</div>
+            {% else %}<p>Transmission summary unavailable.</p>{% endif %}
+          </section>
+          <section class="episode-relays" aria-labelledby="episode-relay-title">
+            <h2 id="episode-relay-title">AVAILABLE SOURCES</h2>
+            <div class="archive-source-links">
+              {% for link in record.links %}<a class="archive-source-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><img class="archive-source-icon" src="/images/platforms/{{ link.icon }}.svg" alt="" width="16" height="16"><span>{{ link.label }}</span></a>{% endfor %}
+            </div>
+          </section>
+        </article>
+        <nav class="episode-navigation" aria-label="Adjacent transmissions">
+          <div>{% if older %}<a href="{{ older.episode_url }}"><span>← PREVIOUS TRANSMISSION</span>{{ older.title }}</a>{% endif %}</div>
+          <div>{% if newer %}<a href="{{ newer.episode_url }}"><span>NEXT TRANSMISSION →</span>{{ newer.title }}</a>{% endif %}</div>
+        </nav>
+        <p class="archive-continuity-note">Material distribution remains subject to relay availability. Archive integrity and transmission continuity are not guaranteed.</p>
+      </main>
+      <nav id="station-navigation" class="sidebar" aria-label="Station control navigation"></nav>
+    </div>
+  </div>
+  <script src="/js/header.js"></script>
+  <script src="/js/navigation.js"></script>
+  <script src="/js/episode.js"></script>
+  <script src="/js/footer.js"></script>
+</body>
+</html>

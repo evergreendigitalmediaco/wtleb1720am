@@ -1,0 +1,14 @@
+.episode-back {display:inline-block;margin:0 0 25px;color:#cfb78b;font-size:12px;text-decoration:none;}
+.episode-back:hover,.episode-back:focus-visible {color:#fff;text-decoration:underline;}
+.episode-title {color:#e0a106;font-size:clamp(25px,4vw,36px);line-height:1.3;margin:14px 0;}
+.episode-artwork {aspect-ratio:16/9;background:#14110d;border:1px solid #393022;margin:25px 0 30px;box-sizing:border-box;}
+.episode-artwork img {display:block;width:100%;height:100%;object-fit:contain;}
+.episode-summary,.episode-relays {border-top:1px solid #393022;padding:22px 0;}
+.episode-summary h2,.episode-relays h2 {color:#e0a106;font-size:15px;letter-spacing:1px;margin:0 0 16px;}
+.episode-description,.episode-summary p {white-space:pre-wrap;overflow-wrap:anywhere;color:#aaa398;font-size:15px;line-height:1.85;}
+.episode-navigation {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border-top:1px solid #393022;padding-top:22px;}
+.episode-navigation > div:last-child {text-align:right;}
+.episode-navigation a {color:#e0a106;text-decoration:none;overflow-wrap:anywhere;}
+.episode-navigation a:hover,.episode-navigation a:focus-visible {color:#fff;text-decoration:underline;}
+.episode-navigation a span {display:block;color:#948b7d;font-size:11px;margin-bottom:8px;}
+@media(max-width:560px){.episode-navigation{gap:12px;font-size:13px;}.episode-description{font-size:14px;}}
