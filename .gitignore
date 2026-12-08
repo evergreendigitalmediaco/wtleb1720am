@@ -1,0 +1,7 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Windows metadata
+Thumbs.db
+Desktop.ini
