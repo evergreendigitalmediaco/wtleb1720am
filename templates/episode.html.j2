@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/css/style.css?v=archive-platforms-2">
 
   <meta name="theme-color" content="#0b0b0b">
-  <link rel="stylesheet" href="/css/episode.css?v=1">
+  <link rel="stylesheet" href="/css/episode.css?v=2">
   <script type="application/ld+json">{{ structured | tojson }}</script>
 </head>
 
@@ -58,7 +58,7 @@
           <section class="episode-summary" aria-labelledby="episode-summary-title">
             <h2 id="episode-summary-title">TRANSMISSION SUMMARY</h2>
             {% if record.description %}
-            <div class="episode-description">{{ record.description }}</div>
+            <div class="episode-description">{{ record.description | urlize(target="_blank", rel="noopener noreferrer") }}</div>
             {% else %}<p>Transmission summary unavailable.</p>{% endif %}
           </section>
           <section class="episode-relays" aria-labelledby="episode-relay-title">

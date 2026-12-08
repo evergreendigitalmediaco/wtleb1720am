@@ -12,3 +12,8 @@
 .episode-navigation a:hover,.episode-navigation a:focus-visible {color:#fff;text-decoration:underline;}
 .episode-navigation a span {display:block;color:#948b7d;font-size:11px;margin-bottom:8px;}
 @media(max-width:560px){.episode-navigation{gap:12px;font-size:13px;}.episode-description{font-size:14px;}}
+
+/* Links originating in the published episode description. */
+.episode-description a,.episode-description a:visited {color:#e0a106;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
+.episode-description a:hover,.episode-description a:focus-visible {color:#fff;}
+.episode-description a:focus-visible {outline:1px solid #e0a106;outline-offset:3px;}
