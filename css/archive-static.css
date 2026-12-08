@@ -1,0 +1,5 @@
+.archive-pagination {display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:20px 0; font-size:12px;}
+.archive-pagination a,.archive-pagination span {padding:8px 12px; border:1px solid #393022; color:#e0a106; text-decoration:none;}
+.archive-pagination a:hover,.archive-pagination a:focus-visible,.archive-pagination [aria-current] {background:#e0a106;color:#0b0b0b;}
+.archive-search {margin:20px 0;color:#aaa398;font-size:12px;}
+.archive-search input {display:block;box-sizing:border-box;width:100%;margin-top:8px;background:#15120e;color:#e0a106;border:1px solid #393022;padding:10px;font:inherit;}

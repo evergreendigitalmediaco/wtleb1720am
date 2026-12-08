@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GECBCD38LX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GECBCD38LX');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WTLEB 1720 AM - Archived Transmissions{% if page > 1 %} - Page {{ page }}{% endif %}</title>
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="stylesheet" href="/css/archive-static.css">
+  <meta name="description" content="Access recovered WTLEB 1720 AM transmission records, including YouTube, Rumble and podcast relays." />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/images/favicon/site.webmanifest">
+  <link rel="stylesheet" href="/css/style.css?v=archive-platforms-2">
+
+  <meta name="theme-color" content="#0b0b0b">
+</head>
+
+<body>
+  <div class="container archive-container-shell">
+    <header id="station-header" class="station-header"></header>
+    <div class="layout archive-layout">
+      <main class="main archive-main" id="main-content">
+        <header class="archive-heading-row">
+          <h1 class="archive-page-title">ARCHIVED TRANSMISSIONS</h1>
+          <p class="archive-access-status">● ACCESS PERMITTED</p>
+        </header>
+
+        <p class="archive-lead">
+          Historical transmissions have been indexed for continuity review.
+          Some records may be incomplete, corrupted, or internally inconsistent.
+          Signal degradation increases with archive depth.
+        </p>
+
+        <div class="archive-index-header">
+          <span class="archive-index-label">TRANSMISSION RECORDS / NEWEST FIRST</span>
+          <span id="archive-record-count" class="archive-record-count">RECORDS {{ start }}–{{ end }} OF {{ count }}</span>
+        </div>
+
+        {% macro pagination() %}
+        <nav class="archive-pagination" aria-label="Archive pages">
+          {% if previous %}<a href="{{ previous }}">← PREVIOUS</a>{% endif %}
+          {% for item in nav %}
+            {% if item.gap %}<span>…</span>{% elif item.number == page %}<span aria-current="page">{{ item.number }}</span>{% else %}<a href="{{ item.url }}">{{ item.number }}</a>{% endif %}
+          {% endfor %}
+          {% if following %}<a href="{{ following }}">NEXT →</a>{% endif %}
+        </nav>
+        {% endmacro %}
+        <div class="archive-search" hidden id="archive-search">
+          <label for="archive-query">SEARCH ALL TRANSMISSIONS</label>
+          <input type="search" id="archive-query" placeholder="Title or description">
+          <p id="archive-search-status" role="status"></p>
+        </div>
+        <div id="archive-browse">
+        {{ pagination() }}
+        <div id="archive-list" class="archive-container" aria-label="Recovered transmission records">
+        {% for record in records %}
+          <article class="archive-entry">
+            <div class="archive-record-header"><span class="archive-record-id">TRANSMISSION ID: {{ record.reference }}</span><span class="archive-record-status">STATUS: {{ record.status }}</span></div>
+            <h2 class="archive-transmission-heading">{% if record.primary %}<a class="archive-transmission-link" href="{{ record.primary }}" target="_blank" rel="noopener noreferrer">{{ record.title }}</a>{% else %}<span class="archive-transmission-title">{{ record.title }}</span>{% endif %}</h2>
+            {% if record.teaser %}<p class="archive-story-description">{{ record.teaser }}</p>{% endif %}
+            <div class="archive-record-meta"><span>LOGGED: {{ record.date | replace('-', '.') }}</span>{% if record.duration %}<span>DURATION: {{ record.duration }}</span>{% endif %}</div>
+            <div class="archive-source-links"><span class="archive-relay-caption">AVAILABLE SOURCES:</span>
+              {% for link in record.links %}<a class="archive-source-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><img class="archive-source-icon" src="/images/platforms/{{ link.icon }}.svg" alt="" width="16" height="16"><span>{{ link.label }}</span></a>{% endfor %}
+            </div>
+          </article>
+        {% endfor %}
+        </div>
+        {{ pagination() }}
+        </div>
+        <div id="archive-results" hidden></div>
+
+        <p class="archive-continuity-note">
+          Material distribution remains subject to relay availability.
+          Archive integrity and transmission continuity are not guaranteed.
+        </p>
+      </main>
+
+      <nav id="station-navigation" class="sidebar" aria-label="Station control navigation"></nav>
+    </div>
+  </div>
+
+  <script src="/js/header.js"></script>
+  <script src="/js/navigation.js"></script>
+  <script src="/js/archive-static.js"></script>
+  <script src="/js/footer.js"></script>
+</body>
+</html>
