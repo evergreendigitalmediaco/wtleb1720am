@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/css/style.css?v=archive-platforms-2">
 
   <meta name="theme-color" content="#0b0b0b">
-  <link rel="stylesheet" href="/css/episode.css?v=2">
+  <link rel="stylesheet" href="/css/episode.css?v=3">
   <script type="application/ld+json">{{ structured | tojson }}</script>
 </head>
 
@@ -52,21 +52,26 @@
             <span>LOGGED: <time datetime="{{ record.date }}">{{ record.date | replace('-', '.') }}</time></span>
             {% if record.duration %}<span>DURATION: {{ record.duration }}</span>{% endif %}
           </div>
-          <div class="episode-artwork">
-            <img src="{{ record.image_url or '/images/wtleb-broadcast-signal.svg' }}" alt="{% if record.image_url %}Artwork for {{ record.title }}{% endif %}" width="1280" height="720" decoding="async" referrerpolicy="no-referrer">
-          </div>
-          <section class="episode-summary" aria-labelledby="episode-summary-title">
-            <h2 id="episode-summary-title">TRANSMISSION SUMMARY</h2>
-            {% if record.description %}
-            <div class="episode-description">{{ record.description | urlize(target="_blank", rel="noopener noreferrer") }}</div>
-            {% else %}<p>Transmission summary unavailable.</p>{% endif %}
-          </section>
-          <section class="episode-relays" aria-labelledby="episode-relay-title">
-            <h2 id="episode-relay-title">AVAILABLE SOURCES</h2>
-            <div class="archive-source-links">
-              {% for link in record.links %}<a class="archive-source-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><img class="archive-source-icon" src="/images/platforms/{{ link.icon }}.svg" alt="" width="16" height="16"><span>{{ link.label }}</span></a>{% endfor %}
+          <div class="episode-content">
+            <div class="episode-media">
+              <div class="episode-artwork">
+                <img src="{{ record.image_url or '/images/wtleb-broadcast-signal.svg' }}" alt="{% if record.image_url %}Artwork for {{ record.title }}{% endif %}" width="1280" height="720" decoding="async" referrerpolicy="no-referrer">
+              </div>
+              {# Future episode audio player belongs here, before relay links. #}
+              <section class="episode-relays" aria-labelledby="episode-relay-title">
+                <h2 id="episode-relay-title">AVAILABLE SOURCES</h2>
+                <div class="archive-source-links">
+                  {% for link in record.links %}<a class="archive-source-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><img class="archive-source-icon" src="/images/platforms/{{ link.icon }}.svg" alt="" width="16" height="16"><span>{{ link.label }}</span></a>{% endfor %}
+                </div>
+              </section>
             </div>
-          </section>
+            <section class="episode-summary" aria-labelledby="episode-summary-title">
+              <h2 id="episode-summary-title">TRANSMISSION SUMMARY</h2>
+              {% if record.description %}
+              <div class="episode-description">{{ record.description | urlize(target="_blank", rel="noopener noreferrer") }}</div>
+              {% else %}<p>Transmission summary unavailable.</p>{% endif %}
+            </section>
+          </div>
         </article>
         <nav class="episode-navigation" aria-label="Adjacent transmissions">
           <div>{% if older %}<a href="{{ older.episode_url }}"><span>← PREVIOUS TRANSMISSION</span>{{ older.title }}</a>{% endif %}</div>
