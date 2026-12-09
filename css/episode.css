@@ -24,3 +24,8 @@
 .episode-description a,.episode-description a:visited {color:#e0a106;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
 .episode-description a:hover,.episode-description a:focus-visible {color:#fff;}
 .episode-description a:focus-visible {outline:1px solid #e0a106;outline-offset:3px;}
+
+/* Podcast artwork uses a compact media rail, with the legacy wide layout as fallback. */
+@media(min-width:761px){.episode-content--podcast{grid-template-columns:minmax(0,min(30%,320px)) minmax(0,1fr);}}
+.episode-content--podcast .episode-artwork {aspect-ratio:1/1;}
+@media(max-width:760px){.episode-content--podcast .episode-artwork{max-width:320px;}}

@@ -1,3 +1,5 @@
+{% set podcast_art = record.podcast_image_url | default(none) %}
+{% set artwork = podcast_art or record.image_url %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,11 +22,11 @@
   <meta property="og:title" content="{{ record.title }}">
   <meta property="og:description" content="{{ record.meta_description }}">
   <meta property="og:url" content="{{ canonical }}">
-  {% if record.image_url %}<meta property="og:image" content="{{ record.image_url }}">{% endif %}
+  {% if artwork %}<meta property="og:image" content="{{ artwork }}">{% endif %}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ record.title }}">
   <meta name="twitter:description" content="{{ record.meta_description }}">
-  {% if record.image_url %}<meta name="twitter:image" content="{{ record.image_url }}">{% endif %}
+  {% if artwork %}<meta name="twitter:image" content="{{ artwork }}">{% endif %}
 
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
@@ -32,7 +34,7 @@
   <link rel="stylesheet" href="/css/style.css?v=archive-platforms-2">
 
   <meta name="theme-color" content="#0b0b0b">
-  <link rel="stylesheet" href="/css/episode.css?v=3">
+  <link rel="stylesheet" href="/css/episode.css?v=4">
   <script type="application/ld+json">{{ structured | tojson }}</script>
 </head>
 
@@ -52,10 +54,10 @@
             <span>LOGGED: <time datetime="{{ record.date }}">{{ record.date | replace('-', '.') }}</time></span>
             {% if record.duration %}<span>DURATION: {{ record.duration }}</span>{% endif %}
           </div>
-          <div class="episode-content">
+          <div class="episode-content{% if podcast_art %} episode-content--podcast{% endif %}">
             <div class="episode-media">
               <div class="episode-artwork">
-                <img src="{{ record.image_url or '/images/wtleb-broadcast-signal.svg' }}" alt="{% if record.image_url %}Artwork for {{ record.title }}{% endif %}" width="1280" height="720" decoding="async" referrerpolicy="no-referrer">
+                <img src="{{ artwork or '/images/wtleb-broadcast-signal.svg' }}"{% if podcast_art %} data-fallback-src="{{ record.image_url if record.image_url != podcast_art else '/images/wtleb-broadcast-signal.svg' }}"{% endif %} alt="{% if artwork %}Artwork for {{ record.title }}{% endif %}" width="{{ 640 if podcast_art else 1280 }}" height="{{ 640 if podcast_art else 720 }}" decoding="async" referrerpolicy="no-referrer">
               </div>
               {# Future episode audio player belongs here, before relay links. #}
               <section class="episode-relays" aria-labelledby="episode-relay-title">
@@ -84,7 +86,7 @@
   </div>
   <script src="/js/header.js"></script>
   <script src="/js/navigation.js"></script>
-  <script src="/js/episode.js"></script>
+  <script src="/js/episode.js?v=2"></script>
   <script src="/js/footer.js"></script>
 </body>
 </html>
