@@ -1,0 +1,28 @@
+/* Compact archive receiver: independent of live Icecast receiver. */
+.archive-player {margin-top:14px;padding:12px;background:#14110d;border:1px solid #493a25;border-radius:3px;color:#aaa398;min-width:0;}
+.ap-header,.ap-times {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:10px;letter-spacing:.5px;line-height:1.5;}
+.ap-header {color:#bda47b;font-weight:bold;}
+.ap-status {color:#948b7d;font-weight:normal;overflow-wrap:anywhere;}
+.archive-player[data-state="playing"] .ap-status {color:#f06858;}
+.archive-player[data-state="buffering"] .ap-status,.archive-player[data-state="paused"] .ap-status {color:#e0a106;}
+.archive-player[data-state="error"] .ap-status {color:#d58f6e;}
+.archive-player audio {width:100%;margin-top:10px;}
+.archive-player [hidden] {display:none!important;}
+.ap-controls {margin-top:10px;}
+.ap-transport {display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.ap-transport button {appearance:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;padding:7px;border:1px solid #806426;border-radius:4px;background:transparent;color:#e0a106;cursor:pointer;}
+.ap-transport button svg {width:20px;height:20px;fill:currentColor;}
+.ap-transport .ap-play {background:#e0a106;color:#0b0b0b;}
+.ap-transport button:hover:not(:disabled) {background:#edbf5e;color:#0b0b0b;}
+.ap-transport button:disabled {opacity:.4;cursor:default;}
+.ap-transport button:focus-visible,.archive-player input:focus-visible {outline:2px solid #edbf5e;outline-offset:2px;}
+.ap-pause-icon,.ap-muted {display:none;}
+.ap-play[data-pause="true"] .ap-play-icon,.ap-mute[aria-pressed="true"] .ap-waves {display:none;}
+.ap-play[data-pause="true"] .ap-pause-icon,.ap-mute[aria-pressed="true"] .ap-muted {display:block;}
+.archive-player input[type="range"] {accent-color:#e0a106;cursor:pointer;margin:0;min-width:0;height:24px;}
+.archive-player input:disabled {opacity:.45;cursor:default;}
+.ap-volume {flex:1 1 55px;width:55px;}
+.ap-seek {display:block;width:100%;margin-top:10px!important;}
+.ap-times {font-variant-numeric:tabular-nums;}
+.ap-feedback,.ap-unavailable p {font-size:11px;line-height:1.5;margin:8px 0 0;color:#d58f6e;overflow-wrap:anywhere;}
+.ap-unavailable p {color:#948b7d;}

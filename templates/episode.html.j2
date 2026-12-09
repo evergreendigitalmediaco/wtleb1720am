@@ -1,5 +1,6 @@
 {% set podcast_art = record.podcast_image_url | default(none) %}
 {% set artwork = podcast_art or record.image_url %}
+{% set audio_url = record.podcast_media_url | default(none) %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,6 +36,7 @@
 
   <meta name="theme-color" content="#0b0b0b">
   <link rel="stylesheet" href="/css/episode.css?v=4">
+  <link rel="stylesheet" href="/css/archive-player.css?v=1">
   <script type="application/ld+json">{{ structured | tojson }}</script>
 </head>
 
@@ -59,7 +61,25 @@
               <div class="episode-artwork">
                 <img src="{{ artwork or '/images/wtleb-broadcast-signal.svg' }}"{% if podcast_art %} data-fallback-src="{{ record.image_url if record.image_url != podcast_art else '/images/wtleb-broadcast-signal.svg' }}"{% endif %} alt="{% if artwork %}Artwork for {{ record.title }}{% endif %}" width="{{ 640 if podcast_art else 1280 }}" height="{{ 640 if podcast_art else 720 }}" decoding="async" referrerpolicy="no-referrer">
               </div>
-              {# Future episode audio player belongs here, before relay links. #}
+              {% if audio_url %}
+              <section class="archive-player" id="archive-player" aria-label="Archive audio" data-duration="{{ record.duration_seconds }}" data-title="{{ record.title }}" data-episode="{{ record.episode_url }}">
+                <div class="ap-header"><span>ARCHIVE AUDIO</span><span class="ap-status" role="status">● STANDBY</span></div>
+                <audio controls preload="none" playsinline src="{{ audio_url }}" aria-label="Audio for {{ record.title }}"></audio>
+                <div class="ap-controls" hidden>
+                  <div class="ap-transport">
+                    <button type="button" class="ap-play" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ap-play-icon" d="M8 5v14l11-7z"/><path class="ap-pause-icon" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+                    <button type="button" class="ap-stop" aria-label="Stop and reset" title="Stop" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
+                    <button type="button" class="ap-mute" aria-label="Mute" title="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="ap-waves" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15 8a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/><path class="ap-muted" fill="none" stroke="currentColor" stroke-width="1.8" d="m15 9 6 6m0-6-6 6"/></svg></button>
+                    <input class="ap-volume" type="range" min="0" max="100" value="50" step="1" aria-label="Volume">
+                  </div>
+                  <input class="ap-seek" type="range" min="0" max="1" value="0" step="1" aria-label="Playback position" disabled>
+                  <div class="ap-times"><span class="ap-elapsed">00:00</span><span class="ap-duration">{{ record.duration or '—:—' }}</span></div>
+                  <p class="ap-feedback" role="status" hidden></p>
+                </div>
+              </section>
+              {% else %}
+              <div class="archive-player ap-unavailable"><div class="ap-header">ARCHIVE AUDIO</div><p>AUDIO CURRENTLY UNAVAILABLE</p></div>
+              {% endif %}
               <section class="episode-relays" aria-labelledby="episode-relay-title">
                 <h2 id="episode-relay-title">AVAILABLE SOURCES</h2>
                 <div class="archive-source-links">
@@ -87,6 +107,7 @@
   <script src="/js/header.js"></script>
   <script src="/js/navigation.js"></script>
   <script src="/js/episode.js?v=2"></script>
+  {% if audio_url %}<script src="/js/archive-player.js?v=1"></script>{% endif %}
   <script src="/js/footer.js"></script>
 </body>
 </html>
